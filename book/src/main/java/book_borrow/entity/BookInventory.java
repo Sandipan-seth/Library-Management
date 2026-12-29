@@ -15,7 +15,7 @@ import lombok.Setter;
 public class BookInventory {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long inventoryId;
+    private Long inventoryId;
 
     @OneToOne
     @JoinColumn(name = "bookId", nullable = false, unique = true)

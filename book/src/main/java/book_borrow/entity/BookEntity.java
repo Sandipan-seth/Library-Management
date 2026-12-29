@@ -15,7 +15,7 @@ import lombok.Setter;
 public class BookEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long bookId;
+    private Long bookId;
 
     @Column(nullable = false)
     private String name;

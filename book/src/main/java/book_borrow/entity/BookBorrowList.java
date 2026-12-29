@@ -17,14 +17,14 @@ import java.util.Date;
 public class BookBorrowList {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long borrowId;
+    private Long borrowId;
 
     @ManyToOne
     @JoinColumn(name = "bookId", nullable = false)
     private BookEntity bookId;
 
     @Column(nullable = false)
-    private long userId;
+    private Long userId;
 
     private Date issueDate;
     private Date returnDate;
