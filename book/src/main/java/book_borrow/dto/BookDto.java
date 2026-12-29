@@ -12,4 +12,5 @@ import lombok.ToString;
 public class BookDto {
     private String bookName;
     private String authorName;
+    private int availableQuantity;
 }

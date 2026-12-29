@@ -41,7 +41,8 @@ public class BookService {
 
         return new BookDto(
                 savedBook.getName(),
-                savedBook.getAuthor()
+                savedBook.getAuthor(),
+                inventory.getAvailableQuantity()
         );
     }
 
@@ -49,10 +50,37 @@ public class BookService {
 
         return bookRepository.findAll()
                 .stream()
-                .map(book -> new BookDto(
-                        book.getName(),
-                        book.getAuthor()
-                ))
+                .map(book -> {
+
+                    BookInventory inventory = inventoryRepository
+                            .findByBookId(book)
+                            .orElseThrow(() ->
+                                    new RuntimeException("Inventory not found"));
+
+                    return new BookDto(
+                            book.getName(),
+                            book.getAuthor(),
+                            inventory.getAvailableQuantity()
+                    );
+                })
                 .toList();
+    }
+
+    public BookDto getBook(Long bookId) {
+
+        BookEntity book = bookRepository.findById(bookId)
+                .orElseThrow(() ->
+                        new RuntimeException("Book not found"));
+
+        BookInventory inventory = inventoryRepository
+                .findByBookId(book)
+                .orElseThrow(() ->
+                        new RuntimeException("Inventory not found"));
+
+        return new BookDto(
+                book.getName(),
+                book.getAuthor(),
+                inventory.getAvailableQuantity()
+        );
     }
 }

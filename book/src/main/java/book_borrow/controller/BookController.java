@@ -4,6 +4,7 @@ import book_borrow.dto.BookAddingDto;
 import book_borrow.dto.BookDto;
 import book_borrow.service.BookService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.repository.query.Param;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -33,5 +34,12 @@ public class BookController {
         List<BookDto> books = bookService.getAllBook();
 
         return ResponseEntity.ok(books);
+    }
+
+    @GetMapping("/{bookId}")
+    public ResponseEntity<BookDto> getBook(
+            @PathVariable Long bookId) {
+
+        return ResponseEntity.ok(bookService.getBook(bookId));
     }
 }
