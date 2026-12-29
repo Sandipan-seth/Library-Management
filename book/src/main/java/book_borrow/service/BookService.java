@@ -26,6 +26,9 @@ public class BookService {
 
         BookEntity book = new BookEntity();
 
+        if(bookRepository.existsByName(bookAddingDto.getBookName())){
+            throw new RuntimeException("Already Exists");
+        }
         book.setName(bookAddingDto.getBookName());
         book.setAuthor(bookAddingDto.getAuthorName());
 
@@ -82,5 +85,19 @@ public class BookService {
                 book.getAuthor(),
                 inventory.getAvailableQuantity()
         );
+    }
+
+    @Transactional
+    public void deleteBook(Long bookId){
+        BookEntity book = bookRepository.findById(bookId).orElseThrow(
+                ()-> new RuntimeException("No Book found")
+        );
+        BookInventory inventory = inventoryRepository
+                .findByBookId(book).orElseThrow(
+                        ()-> new RuntimeException("No Book found")
+                );
+
+        inventoryRepository.delete(inventory);
+        bookRepository.deleteById(bookId);
     }
 }

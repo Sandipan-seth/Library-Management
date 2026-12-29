@@ -42,4 +42,11 @@ public class BookController {
 
         return ResponseEntity.ok(bookService.getBook(bookId));
     }
+
+    @DeleteMapping("/{bookId}")
+    public ResponseEntity<String> deleteBook(
+            @PathVariable Long bookId) {
+        bookService.deleteBook(bookId);
+        return ResponseEntity.ok("Deleted Successfully");
+    }
 }
